@@ -1,4 +1,9 @@
 {
+  "main": {
+    "published": "2026-12-09",
+    "ref": "main",
+    "type": "branch"
+  },
   "muszynsk-dtat-ci-docs": {
     "published": "2026-12-09",
     "ref": "muszynsk/dtat-ci-docs",
