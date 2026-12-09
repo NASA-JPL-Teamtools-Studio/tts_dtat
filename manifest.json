@@ -8,5 +8,10 @@
     "published": "2026-12-09",
     "ref": "muszynsk/dtat-ci-docs",
     "type": "branch"
+  },
+  "v0.3.2": {
+    "published": "2026-12-09",
+    "ref": "v0.3.2",
+    "type": "tag"
   }
 }
