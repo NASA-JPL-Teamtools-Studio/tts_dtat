@@ -19,7 +19,6 @@ Channel dict protocol
 Closes: #15 (T6), #16 (T7), #17 (T8)
 """
 
-from __future__ import annotations
 
 import datetime
 from collections import defaultdict

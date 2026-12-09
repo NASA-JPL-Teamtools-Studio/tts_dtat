@@ -14,7 +14,6 @@ PlotOrchestrator(data, y_vars, ...) -> orchestrator
 Closes: #10 (T1), #11 (T2), #13 (T4)
 """
 
-from __future__ import annotations
 
 from typing import Any, Dict, Optional, Sequence, Tuple
 

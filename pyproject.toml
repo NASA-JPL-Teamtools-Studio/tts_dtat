@@ -14,6 +14,7 @@ classifiers = [
 ]
 dependencies = [
     "nbformat>=4.2.0",
+    "typing_extensions; python_version < '3.8'", # types.py falls back to it on Python 3.6/3.7
     "plotly>=5.14",
     "pytest",
     "pandas>=2.0.0; python_version >= '3.9'", # For Python 3.9+, require Pandas 2 or higher
