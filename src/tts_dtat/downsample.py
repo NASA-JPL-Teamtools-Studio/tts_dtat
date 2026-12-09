@@ -28,12 +28,12 @@ def _parse_times(col: pd.Series) -> pd.Series:
     as well as standard ISO and plain-string formats.
     """
     if pd.api.types.is_datetime64_any_dtype(col) and not col.isna().all():
-        return col
+        return col.astype("datetime64[ns]")
     for _fmt in ("%Y-%jT%H:%M:%S.%f", "%Y-%jT%H:%M:%S", None):
         ts = pd.to_datetime(col, format=_fmt, errors="coerce")
         if not ts.isna().all():
-            return ts
-    return ts
+            return ts.astype("datetime64[ns]")
+    return ts.astype("datetime64[ns]")
 
 
 def _lttb(data: "np.ndarray", n_out: int) -> "np.ndarray":
@@ -165,7 +165,10 @@ def downsample(
     if not pieces:
         return df.iloc[0:0].copy()
 
-    return pd.concat(pieces, ignore_index=True)
+    out = pd.concat(pieces, ignore_index=True)
+    if pd.api.types.is_datetime64_any_dtype(out[x_col]):
+        out[x_col] = out[x_col].astype("datetime64[ns]")
+    return out
 
 
 # ---------------------------------------------------------------------------
