@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Chart design - tts_dtat</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Chart design";
+        var mkdocs_page_input_path = "chart-design.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+<meta name="tts-page-url" content="chart-design/"></head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> tts_dtat
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Chart design</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#core-principles">Core principles</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#multiple-scales">Multiple scales</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#label-responsibilities">Label responsibilities</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#accessibility-and-export">Accessibility and export</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#primary-references">Primary references</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#review-status">Review status</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../agents/">Agent skills</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">tts_dtat</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Chart design</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="chart-design-guidance-for-complex-telemetry-plots">Chart design guidance for complex telemetry plots</h1>
+<p>This document is a draft design reference for <code>tts_dtat</code> plots. It is intentionally open to review and challenge. It records principles that should guide plotting defaults and warnings before they become hard validation rules.</p>
+<h2 id="core-principles">Core principles</h2>
+<ol>
+<li>Prefer one conceptual comparison per subplot.</li>
+<li>Keep telemetry that belongs to the same operational family together when that improves interpretation, even when the channels use different units.</li>
+<li>Prefer one visible y-axis on the left and one on the right. Additional scales are supported for advanced cases, but they increase cognitive load and should produce a warning.</li>
+<li>Label each visible scale with a human-readable quantity and unit where metadata is available.</li>
+<li>Keep trace identity in the plot key and tooltip; axis labels should identify the scale, not repeat every channel mnemonic.</li>
+<li>Treat color as a supporting identity cue, not the only identity cue.</li>
+<li>Keep stacked telemetry panels aligned on a shared time axis.</li>
+<li>A static export should remain understandable without requiring hover interaction.</li>
+<li>Reserve layout space for figure titles, legends, subplot titles, axis titles, and tick labels so they do not overlap.</li>
+</ol>
+<h2 id="multiple-scales">Multiple scales</h2>
+<p>Multiple y-axes are appropriate only when the comparison is useful and the scales can be associated unambiguously with their traces. A second axis should normally be on the right. More than two axes may be necessary for expert analysis, but the result should be treated as an advanced layout and called out to the user.</p>
+<p>When a plot becomes difficult to read, prefer another aligned subplot over adding more floating axes. The library should warn before silently producing a layout with more than two overlaid scales.</p>
+<h2 id="label-responsibilities">Label responsibilities</h2>
+<ul>
+<li><strong>Axis title:</strong> quantity and unit represented by the scale.</li>
+<li><strong>Tick labels:</strong> numeric or enumerated values on that scale.</li>
+<li><strong>Plot key:</strong> trace/channel identity.</li>
+<li><strong>Tooltip:</strong> exact channel, value, unit, and timestamp.</li>
+<li><strong>Figure/subplot title:</strong> context and conceptual grouping.</li>
+</ul>
+<p>These elements complement one another; one should not be overloaded with all of the others' responsibilities.</p>
+<h2 id="accessibility-and-export">Accessibility and export</h2>
+<p>Pair color with a plot-key entry, line style, marker, direct label, or axis association. Use consistent units and terminology. Check dense figures at their intended exported size, not only in an interactive browser.</p>
+<h2 id="primary-references">Primary references</h2>
+<ul>
+<li><a href="https://plotly.com/python/multiple-axes/">Plotly: Multiple Y-Axes</a></li>
+<li><a href="https://plotly.com/python/axes/">Plotly: Axes</a></li>
+<li><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set_ylabel.html">Matplotlib: Axis labels</a></li>
+<li><a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html">Matplotlib: Shared subplots</a></li>
+<li><a href="https://nasa.github.io/openmct/docs/concepts/telemetry/">NASA Open MCT: Telemetry</a></li>
+<li><a href="https://nasa.github.io/openmct/docs/plugins/plot/">NASA Open MCT: Plot plugin</a></li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/graphdes.htm">NIST/SEMATECH: Graphical Methods</a></li>
+<li><a href="https://carbondesignsystem.com/data-visualization/chart%20anatomy/">IBM Carbon: Chart anatomy</a></li>
+<li><a href="https://www.perceptualedge.com/articles/visual_business_intelligence/dual-scaled_axes.pdf">Stephen Few: Dual-Scaled Axes in Graphs</a></li>
+<li><a href="https://www.agu.org/Publish-with-AGU/Publish/Author-Resources/Graphics">AGU: Graphics guidance</a></li>
+<li><a href="https://www.nature.com/nature-portfolio/editorial-policies/reporting-standards">Nature: Reporting standards</a></li>
+</ul>
+<h2 id="review-status">Review status</h2>
+<p>Draft. Maintainers and mission users should challenge these principles with concrete telemetry examples before they become mandatory validation policy.</p>
+<hr />
+<p><a href="https://github.com/NASA-JPL-Teamtools-Studio/tts_dtat/blob/muszynsk/dtat-ci-docs/docs/chart-design.md" target="_blank" rel="noopener noreferrer">Edit/Comment on GitHub</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Home"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../agents/" class="btn btn-neutral float-right" title="Agent skills">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../agents/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+<style>
+.tts-version-selector { margin: 0.75em 0.809em; }
+.tts-version-selector label { display: block; font-size: 80%; color: #d9d9d9; margin-bottom: 0.25em; }
+.tts-version-selector select { width: 100%; }
+</style>
+<script>
+(function () {
+  var meta = document.querySelector('meta[name="tts-page-url"]');
+  var mount = document.querySelector('.wy-side-nav-search');
+  if (!meta || !mount || typeof fetch !== 'function') return;
+  var pageUrl = meta.getAttribute('content');
+  var path = window.location.pathname;
+  if (pageUrl && path.slice(-pageUrl.length) !== pageUrl) return;
+  var refBase = pageUrl ? path.slice(0, path.length - pageUrl.length) : path;
+  var parts = refBase.replace(/\/$/, '').split('/');
+  var currentFolder = parts.pop();
+  var rootUrl = parts.join('/') + '/';
+
+  fetch(rootUrl + 'manifest.json').then(function (response) {
+    if (!response.ok) throw new Error('no manifest');
+    return response.json();
+  }).then(function (manifest) {
+    var folders = Object.keys(manifest).sort(function (a, b) {
+      return manifest[a].ref.localeCompare(manifest[b].ref);
+    });
+    if (folders.indexOf(currentFolder) === -1) return;
+
+    var wrapper = document.createElement('div');
+    wrapper.className = 'tts-version-selector';
+    var label = document.createElement('label');
+    label.textContent = "Version";
+    var select = document.createElement('select');
+    select.setAttribute('aria-label', "Version");
+    folders.forEach(function (folder) {
+      var option = document.createElement('option');
+      option.value = folder;
+      option.textContent = manifest[folder].ref;
+      option.selected = folder === currentFolder;
+      select.appendChild(option);
+    });
+    select.addEventListener('change', function () {
+      var folder = select.value;
+      var indexUrl = rootUrl + folder + '/';
+      var target = indexUrl + pageUrl;
+      fetch(target, { method: 'HEAD' }).then(function (response) {
+        window.location.href = response.ok ? target : indexUrl;
+      }, function () {
+        window.location.href = indexUrl;
+      });
+    });
+    wrapper.appendChild(label);
+    wrapper.appendChild(select);
+    mount.appendChild(wrapper);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
