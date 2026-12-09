@@ -26,11 +26,17 @@ dependencies = [
 ]
 dynamic = ["version"]
 
+[project.optional-dependencies]
+docs = ["mkdocstrings[python]>=1.0,<2"]
+
 [project.urls]
 Homepage = "https://github.com/NASA-JPL-Teamtools-Studio/tts_dtat"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"tts_dtat" = ["test/test_files/*"]
 
 [tool.setuptools_scm]
 version_scheme = "guess-next-dev"
