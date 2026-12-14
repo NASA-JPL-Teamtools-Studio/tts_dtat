@@ -1,0 +1,22 @@
+{
+  "main": {
+    "published": "2026-12-09",
+    "ref": "main",
+    "type": "branch"
+  },
+  "muszynsk-dtat-ci-docs": {
+    "published": "2026-12-09",
+    "ref": "muszynsk/dtat-ci-docs",
+    "type": "branch"
+  },
+  "muszynski-publish-docs-on-release": {
+    "published": "2026-12-14",
+    "ref": "muszynski/publish-docs-on-release",
+    "type": "branch"
+  },
+  "v0.3.2": {
+    "published": "2026-12-09",
+    "ref": "v0.3.2",
+    "type": "tag"
+  }
+}
